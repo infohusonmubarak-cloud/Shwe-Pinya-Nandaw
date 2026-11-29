@@ -581,10 +581,16 @@ var rows = res.data.map(function(p){
 return '<tr><td>' + (p.image_path ? '<img src="' + escapeHtml(p.image_path) + '" style="width:60px;height:60px;object-fit:cover;border-radius:8px">' : '—') + '</td>' +
 '<td><strong>' + escapeHtml(p.title) + '</strong><br><span style="color:var(--text-mid)">' + escapeHtml((p.body||'').slice(0,80)) + '</span></td>' +
 '<td style="white-space:nowrap;color:var(--text-mid)">' + fmtDate(p.created_at) + '</td>' +
-'<td><button class="link-btn delete-post" data-id="' + p.id + '">Delete</button></td></tr>';
+'<td><button class="link-btn edit-post" data-id="' + p.id + '">Edit</button> · <button class="link-btn delete-post" data-id="' + p.id + '">Delete</button></td></tr>';
 }).join('');
 el.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Photo</th><th>Post</th><th>Posted</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-el.querySelectorAll('.delete-post').forEach(function(btn){
+window.__allPosts = res.data;
+el.querySelectorAll('.edit-post').forEach(function(btn){
+btn.addEventListener('click', function(){
+var post = window.__allPosts.find(function(p){ return p.id === btn.dataset.id; });
+if (post) startEditPost(post);
+});
+});el.querySelectorAll('.delete-post').forEach(function(btn){
 btn.addEventListener('click', function(){
 if (!confirm('Delete this post?')) return;
 db.from('posts').delete().eq('id', this.dataset.id).then(function(res){
