@@ -687,24 +687,35 @@ return db.storage.from('post-images').upload(path, file).then(function(res){
 if (res.error) throw res.error;
 return db.storage.from('post-images').getPublicUrl(path).data.publicUrl;
 });
+
 })).then(function(urls){
-return db.from('posts').insert({
+var editId = document.getElementById('pf_id').value;
+var payload = {
 title: document.getElementById('pf_title').value,
-body: document.getElementById('pf_body').value,
-image_path: urls.length ? urls[0] : null,
-images: urls
-});
+body: document.getElementById('pf_body').value
+};
+if (urls.length) {
+payload.image_path = urls[0];
+payload.images = urls;
+}
+if (editId) {
+return db.from('posts').update(payload).eq('id', editId);
+} else {
+return db.from('posts').insert(payload);
+}
 }).then(function(res){
 if (res.error) throw res.error;
+var wasEdit = !!document.getElementById('pf_id').value;
 msg.style.color = 'var(--green)';
-msg.textContent = 'Published!';
-document.getElementById('newPostForm').reset();
+msg.textContent = wasEdit ? 'Updated!' : 'Published!';
+cancelEditPost();
 loadPosts();
 }).catch(function(err){
 msg.style.color = 'var(--red)';
 msg.textContent = err.message || 'Something went wrong.';
 });
-  }
+}
+  
 </script>
 </body>
 </html>
