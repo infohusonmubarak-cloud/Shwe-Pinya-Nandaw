@@ -196,13 +196,15 @@ a{text-decoration:none;color:inherit;}
   </div>
   <div class="tab-panel" id="panel-posts">
 <div class="new-result-card">
-<h3 style="font-size:17px">Create a New Post</h3>
+<h3 style="font-size:17px" id="postFormTitle">Create a New Post</h3>
 <form id="newPostForm">
+<input type="hidden" id="pf_id" value="">
 <div class="form-group"><label>Title *</label><input type="text" id="pf_title" required></div>
 <div class="form-group"><label>Text *</label><textarea id="pf_body" rows="4" required></textarea></div>
 <div class="form-group"><label>Photos (optional — choose several)</label><input type="file" id="pf_photo" accept="image/jpeg,image/png,image/webp" multiple></div>
 <div style="margin-top:18px">
-<button type="submit" class="btn btn-navy" style="width:auto;padding:12px 28px">Publish Post</button>
+<button type="submit" class="btn btn-navy" style="width:auto;padding:12px 28px" id="postSubmitBtn">Publish Post</button>
+<button type="button" class="btn btn-sm" style="background:var(--cream);color:var(--navy);border:1px solid var(--border);margin-left:8px;display:none" id="postCancelBtn" onclick="cancelEditPost()">Cancel</button>
 <span id="postFormMsg" style="font-size:13px;margin-left:12px"></span>
 </div>
 </form>
