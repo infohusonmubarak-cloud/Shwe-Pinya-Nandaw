@@ -655,7 +655,23 @@ if (res.error) alert('Could not delete: ' + res.error.message); else loadPosts()
 });
 });
 }
-  function submitNewPostMulti(e){
+  function startEditPost(post){
+document.getElementById('pf_id').value = post.id;
+document.getElementById('pf_title').value = post.title;
+document.getElementById('pf_body').value = post.body;
+document.getElementById('postFormTitle').textContent = 'Edit Post';
+document.getElementById('postSubmitBtn').textContent = 'Update Post';
+document.getElementById('postCancelBtn').style.display = 'inline-flex';
+document.getElementById('pf_photo').value = '';
+document.getElementById('newPostForm').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function cancelEditPost(){
+document.getElementById('pf_id').value = '';
+document.getElementById('newPostForm').reset();
+document.getElementById('postFormTitle').textContent = 'Create a New Post';
+document.getElementById('postSubmitBtn').textContent = 'Publish Post';
+document.getElementById('postCancelBtn').style.display = 'none';
+}function submitNewPostMulti(e){
 e.preventDefault();
 var msg = document.getElementById('postFormMsg');
 var files = Array.prototype.slice.call(document.getElementById('pf_photo').files);
