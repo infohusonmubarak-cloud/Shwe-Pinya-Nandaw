@@ -633,28 +633,6 @@ msg.style.color = 'var(--red)';
 msg.textContent = err.message || 'Something went wrong.';
 });
 }
-function loadPosts(){
-db.from('posts').select('*').order('created_at', {ascending: false}).then(function(res){
-var el = document.getElementById('postsTable');
-if (res.error) { el.innerHTML = '<div class="empty-state">Error: ' + escapeHtml(res.error.message) + '</div>'; return; }
-if (!res.data.length) { el.innerHTML = '<div class="empty-state">No posts yet.</div>'; return; }
-var rows = res.data.map(function(p){
-return '<tr><td>' + (p.image_path ? '<img src="' + escapeHtml(p.image_path) + '" style="width:60px;height:60px;object-fit:cover;border-radius:8px">' : '—') + '</td>' +
-'<td><strong>' + escapeHtml(p.title) + '</strong><br><span style="color:var(--text-mid)">' + escapeHtml((p.body||'').slice(0,80)) + '</span></td>' +
-'<td style="white-space:nowrap;color:var(--text-mid)">' + fmtDate(p.created_at) + '</td>' +
-'<td><button class="link-btn delete-post" data-id="' + p.id + '">Delete</button></td></tr>';
-}).join('');
-el.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Photo</th><th>Post</th><th>Posted</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-el.querySelectorAll('.delete-post').forEach(function(btn){
-btn.addEventListener('click', function(){
-if (!confirm('Delete this post?')) return;
-db.from('posts').delete().eq('id', this.dataset.id).then(function(res){
-if (res.error) alert('Could not delete: ' + res.error.message); else loadPosts();
-});
-});
-});
-});
-}
   function startEditPost(post){
 document.getElementById('pf_id').value = post.id;
 document.getElementById('pf_title').value = post.title;
